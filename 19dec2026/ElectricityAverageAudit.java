@@ -6,7 +6,7 @@ public class ElectricityAverageAudit {
         int peakMonth = 1;
         int peakUnits = monthlyUnits[0];
 
-        // First pass: total usage and peak month (1-based)
+        
         for (int i = 0; i < monthlyUnits.length; i++) {
             totalUnits += monthlyUnits[i];
             if (monthlyUnits[i] > peakUnits) {
