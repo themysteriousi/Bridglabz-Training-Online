@@ -1,39 +1,31 @@
 import java.util.Scanner;
 
-// Program to create a simple calculator using switch...case
 public class SwitchCalculator {
     public static void main(String[] args) {
-        // Create Scanner object for user input
-        Scanner input = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        // Read operands and operator
-        System.out.print("Enter first number: ");
-        double first = input.nextDouble();
-        System.out.print("Enter second number: ");
-        double second = input.nextDouble();
+        System.out.print("Enter two numbers: ");
+        double first = sc.nextDouble();
+        double second = sc.nextDouble();
+
         System.out.print("Enter operator (+, -, *, /): ");
-        String op = input.next();
+        String op = sc.next();
 
-        // Perform arithmetic operation based on operator using switch...case
         switch (op) {
             case "+":
-                double additionResult = first + second;
-                System.out.println("Result: " + additionResult);
+                System.out.println("Result = " + (first + second));
                 break;
             case "-":
-                double subtractionResult = first - second;
-                System.out.println("Result: " + subtractionResult);
+                System.out.println("Result = " + (first - second));
                 break;
             case "*":
-                double multiplicationResult = first * second;
-                System.out.println("Result: " + multiplicationResult);
+                System.out.println("Result = " + (first * second));
                 break;
             case "/":
                 if (second != 0) {
-                    double divisionResult = first / second;
-                    System.out.println("Result: " + divisionResult);
+                    System.out.println("Result = " + (first / second));
                 } else {
-                    System.out.println("Error: Division by zero is undefined.");
+                    System.out.println("Cannot divide by zero");
                 }
                 break;
             default:
@@ -41,7 +33,6 @@ public class SwitchCalculator {
                 break;
         }
 
-        // Close Scanner stream
-        input.close();
+        sc.close();
     }
 }

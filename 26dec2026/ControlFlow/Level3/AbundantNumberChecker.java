@@ -1,31 +1,25 @@
 import java.util.Scanner;
 
-// Program to check whether a number is an Abundant Number
 public class AbundantNumberChecker {
     public static void main(String[] args) {
-        // Create Scanner object for user input
-        Scanner input = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        // Read integer input from user
-        System.out.print("Enter a positive integer: ");
-        int number = input.nextInt();
+        System.out.print("Enter number: ");
+        int num = sc.nextInt();
 
-        // Calculate sum of all proper divisors from 1 to number - 1
         int sum = 0;
-        for (int i = 1; i < number; i++) {
-            if (number % i == 0) {
+        for (int i = 1; i < num; i++) {
+            if (num % i == 0) {
                 sum += i;
             }
         }
 
-        // Check if sum of proper divisors exceeds the number itself
-        if (number > 0 && sum > number) {
+        if (num > 0 && sum > num) {
             System.out.println("Abundant Number");
         } else {
             System.out.println("Not an Abundant Number");
         }
 
-        // Close Scanner stream
-        input.close();
+        sc.close();
     }
 }

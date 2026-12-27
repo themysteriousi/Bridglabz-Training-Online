@@ -1,30 +1,24 @@
 import java.util.Scanner;
 
-// Program to print odd and even numbers from 1 to the user-entered natural number
 public class OddEvenPrinter {
     public static void main(String[] args) {
-        // Create Scanner object for user input
-        Scanner input = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        // Read integer input from user
-        System.out.print("Enter a natural number: ");
-        int number = input.nextInt();
+        System.out.print("Enter number: ");
+        int n = sc.nextInt();
 
-        // Check if input is a natural number
-        if (number > 0) {
-            // Iterate from 1 to number and classify each integer
-            for (int i = 1; i <= number; i++) {
+        if (n > 0) {
+            for (int i = 1; i <= n; i++) {
                 if (i % 2 == 0) {
-                    System.out.println(i + " is an even number");
+                    System.out.println(i + " is even");
                 } else {
-                    System.out.println(i + " is an odd number");
+                    System.out.println(i + " is odd");
                 }
             }
         } else {
-            System.out.println("The number " + number + " is not a natural number.");
+            System.out.println(n + " is not a natural number");
         }
 
-        // Close Scanner stream
-        input.close();
+        sc.close();
     }
 }

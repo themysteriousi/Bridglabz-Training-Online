@@ -1,39 +1,31 @@
 import java.util.Scanner;
 
-// Program to compute percentage, grade, and remarks from Physics, Chemistry, and Maths marks
 public class StudentGradeCalculator {
     public static void main(String[] args) {
-        // Create Scanner object for user input
-        Scanner input = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        // Read marks for three subjects
-        System.out.print("Enter Physics marks (out of 100): ");
-        double physicsMarks = input.nextDouble();
-        System.out.print("Enter Chemistry marks (out of 100): ");
-        double chemistryMarks = input.nextDouble();
-        System.out.print("Enter Maths marks (out of 100): ");
-        double mathsMarks = input.nextDouble();
+        System.out.print("Enter marks (Physics Chemistry Maths): ");
+        double phy = sc.nextDouble();
+        double chem = sc.nextDouble();
+        double math = sc.nextDouble();
 
-        // Compute average mark (percentage across 3 subjects out of 100 each)
-        int subjectCount = 3;
-        double averageMark = (physicsMarks + chemistryMarks + mathsMarks) / subjectCount;
-
-        // Determine grade and remarks based on percentage guidelines
+        double avg = (phy + chem + math) / 3.0;
         String grade;
         String remarks;
-        if (averageMark >= 80.0) {
+
+        if (avg >= 80) {
             grade = "A";
             remarks = "(Level 4, above agency-normalized standards)";
-        } else if (averageMark >= 70.0) {
+        } else if (avg >= 70) {
             grade = "B";
             remarks = "(Level 3, at agency-normalized standards)";
-        } else if (averageMark >= 60.0) {
+        } else if (avg >= 60) {
             grade = "C";
             remarks = "(Level 2, below, but approaching agency-normalized standards)";
-        } else if (averageMark >= 50.0) {
+        } else if (avg >= 50) {
             grade = "D";
             remarks = "(Level 1, well below agency-normalized standards)";
-        } else if (averageMark >= 40.0) {
+        } else if (avg >= 40) {
             grade = "E";
             remarks = "(Level 1- , too below agency-normalized standards)";
         } else {
@@ -41,12 +33,10 @@ public class StudentGradeCalculator {
             remarks = "(Remedial standards)";
         }
 
-        // Display Average Mark, Grade, and Remarks
-        System.out.printf("Average Mark / Percentage: %.2f%%%n", averageMark);
+        System.out.printf("Average Mark: %.2f%%%n", avg);
         System.out.println("Grade: " + grade);
         System.out.println("Remarks: " + remarks);
 
-        // Close Scanner stream
-        input.close();
+        sc.close();
     }
 }

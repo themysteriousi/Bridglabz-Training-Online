@@ -1,34 +1,27 @@
 import java.util.Scanner;
 
-// Program to find the greatest factor of a number besides itself using a while loop
 public class GreatestFactorWhile {
     public static void main(String[] args) {
-        // Create Scanner object for user input
-        Scanner input = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        // Read integer input from user
-        System.out.print("Enter a positive integer greater than 1: ");
-        int number = input.nextInt();
+        System.out.print("Enter number: ");
+        int num = sc.nextInt();
 
-        // Initialize greatestFactor to 1
         int greatestFactor = 1;
-
-        // Validate input and search downward using while loop
-        if (number > 1) {
-            int counter = number - 1;
-            while (counter >= 1) {
-                if (number % counter == 0) {
-                    greatestFactor = counter;
+        if (num > 1) {
+            int i = num - 1;
+            while (i >= 1) {
+                if (num % i == 0) {
+                    greatestFactor = i;
                     break;
                 }
-                counter--;
+                i--;
             }
-            System.out.println("The greatest factor of " + number + " besides itself is " + greatestFactor);
+            System.out.println("Greatest factor = " + greatestFactor);
         } else {
-            System.out.println("Please enter an integer greater than 1.");
+            System.out.println("Enter a number greater than 1");
         }
 
-        // Close Scanner stream
-        input.close();
+        sc.close();
     }
 }

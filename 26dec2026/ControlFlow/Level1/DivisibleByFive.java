@@ -1,23 +1,15 @@
 import java.util.Scanner;
 
-// Program to check if a number is divisible by 5
 public class DivisibleByFive {
     public static void main(String[] args) {
-        // Create Scanner object for user input
-        Scanner input = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        // Read integer input from user
-        System.out.print("Enter a number: ");
-        int number = input.nextInt();
+        System.out.print("Enter number: ");
+        int num = sc.nextInt();
 
-        // Check divisibility by 5
-        int divisor = 5;
-        boolean isDivisible = (number % divisor == 0);
+        boolean res = num % 5 == 0;
+        System.out.println("Is the number " + num + " divisible by 5? " + res);
 
-        // Display result
-        System.out.println("Is the number " + number + " divisible by 5? " + isDivisible);
-
-        // Close Scanner stream
-        input.close();
+        sc.close();
     }
 }

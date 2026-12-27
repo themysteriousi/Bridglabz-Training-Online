@@ -1,56 +1,46 @@
 import java.util.Scanner;
 
-// Program to find the youngest and tallest among Amar, Akbar, and Anthony
 public class YoungestAndTallestFriend {
     public static void main(String[] args) {
-        // Create Scanner object for user input
-        Scanner input = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        // Read ages and heights of the three friends
-        System.out.print("Enter Amar's age: ");
-        int amarAge = input.nextInt();
-        System.out.print("Enter Amar's height (in cm): ");
-        double amarHeight = input.nextDouble();
+        System.out.print("Amar age & height: ");
+        int amarAge = sc.nextInt();
+        double amarHt = sc.nextDouble();
 
-        System.out.print("Enter Akbar's age: ");
-        int akbarAge = input.nextInt();
-        System.out.print("Enter Akbar's height (in cm): ");
-        double akbarHeight = input.nextDouble();
+        System.out.print("Akbar age & height: ");
+        int akbarAge = sc.nextInt();
+        double akbarHt = sc.nextDouble();
 
-        System.out.print("Enter Anthony's age: ");
-        int anthonyAge = input.nextInt();
-        System.out.print("Enter Anthony's height (in cm): ");
-        double anthonyHeight = input.nextDouble();
+        System.out.print("Anthony age & height: ");
+        int anthonyAge = sc.nextInt();
+        double anthonyHt = sc.nextDouble();
 
-        // Determine youngest friend by comparing ages
-        String youngestFriend = "Amar";
-        int youngestAge = amarAge;
-        if (akbarAge < youngestAge) {
-            youngestAge = akbarAge;
-            youngestFriend = "Akbar";
+        String youngest = "Amar";
+        int minAge = amarAge;
+        if (akbarAge < minAge) {
+            minAge = akbarAge;
+            youngest = "Akbar";
         }
-        if (anthonyAge < youngestAge) {
-            youngestAge = anthonyAge;
-            youngestFriend = "Anthony";
+        if (anthonyAge < minAge) {
+            minAge = anthonyAge;
+            youngest = "Anthony";
         }
 
-        // Determine tallest friend by comparing heights
-        String tallestFriend = "Amar";
-        double tallestHeight = amarHeight;
-        if (akbarHeight > tallestHeight) {
-            tallestHeight = akbarHeight;
-            tallestFriend = "Akbar";
+        String tallest = "Amar";
+        double maxHt = amarHt;
+        if (akbarHt > maxHt) {
+            maxHt = akbarHt;
+            tallest = "Akbar";
         }
-        if (anthonyHeight > tallestHeight) {
-            tallestHeight = anthonyHeight;
-            tallestFriend = "Anthony";
+        if (anthonyHt > maxHt) {
+            maxHt = anthonyHt;
+            tallest = "Anthony";
         }
 
-        // Display youngest and tallest friends
-        System.out.println("The youngest friend is " + youngestFriend + " (age: " + youngestAge + ")");
-        System.out.println("The tallest friend is " + tallestFriend + " (height: " + tallestHeight + " cm)");
+        System.out.println("Youngest: " + youngest + " (" + minAge + ")");
+        System.out.println("Tallest: " + tallest + " (" + maxHt + ")");
 
-        // Close Scanner stream
-        input.close();
+        sc.close();
     }
 }

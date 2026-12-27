@@ -1,46 +1,36 @@
 import java.util.Scanner;
 
-// Program to calculate Body Mass Index (BMI) and weight status
 public class BmiCalculator {
     public static void main(String[] args) {
-        // Create Scanner object for user input
-        Scanner input = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        // Read weight in kg and height in cm
-        System.out.print("Enter weight (in kg): ");
-        double weightKg = input.nextDouble();
-        System.out.print("Enter height (in cm): ");
-        double heightCm = input.nextDouble();
+        System.out.print("Enter weight (kg) and height (cm): ");
+        double weight = sc.nextDouble();
+        double heightCm = sc.nextDouble();
 
-        // Validate positive height to prevent division by zero
-        if (weightKg <= 0 || heightCm <= 0) {
-            System.out.println("Weight and height must be positive values.");
-            input.close();
+        if (weight <= 0 || heightCm <= 0) {
+            System.out.println("Invalid input");
+            sc.close();
             return;
         }
 
-        // Convert height from cm to meters and compute BMI
-        double cmPerMeter = 100.0;
-        double heightMeters = heightCm / cmPerMeter;
-        double bmi = weightKg / (heightMeters * heightMeters);
+        double heightM = heightCm / 100.0;
+        double bmi = weight / (heightM * heightM);
 
-        // Determine weight status based on BMI table
-        String weightStatus;
+        String status;
         if (bmi < 18.5) {
-            weightStatus = "Underweight";
+            status = "Underweight";
         } else if (bmi < 25.0) {
-            weightStatus = "Normal";
+            status = "Normal";
         } else if (bmi < 40.0) {
-            weightStatus = "Overweight";
+            status = "Overweight";
         } else {
-            weightStatus = "Obese";
+            status = "Obese";
         }
 
-        // Display BMI and weight status
         System.out.printf("BMI: %.2f%n", bmi);
-        System.out.println("Weight Status: " + weightStatus);
+        System.out.println("Status: " + status);
 
-        // Close Scanner stream
-        input.close();
+        sc.close();
     }
 }

@@ -1,32 +1,26 @@
 import java.util.Scanner;
 
-// Program to compute the factorial of a positive integer using a while loop
 public class FactorialWhile {
     public static void main(String[] args) {
-        // Create Scanner object for user input
-        Scanner input = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        // Read integer input from user
-        System.out.print("Enter a positive integer: ");
-        int number = input.nextInt();
+        System.out.print("Enter number: ");
+        int n = sc.nextInt();
 
-        // Check if input is a positive integer
-        if (number > 0) {
-            long factorial = 1;
-            int counter = 1;
+        if (n > 0) {
+            long fact = 1;
+            int i = 1;
 
-            // Multiply numbers from 1 to number using while loop
-            while (counter <= number) {
-                factorial *= counter;
-                counter++;
+            while (i <= n) {
+                fact *= i;
+                i++;
             }
 
-            System.out.println("The factorial of " + number + " is " + factorial);
+            System.out.println("Factorial of " + n + " is " + fact);
         } else {
-            System.out.println("Please enter a positive integer.");
+            System.out.println("Enter a positive integer");
         }
 
-        // Close Scanner stream
-        input.close();
+        sc.close();
     }
 }
